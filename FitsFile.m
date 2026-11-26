@@ -112,7 +112,7 @@ classdef FitsFile < dynamicprops
             obj.HDU = [hducell{:}];
             obj.Primary = obj.HDU(1);
             for i=2:obj.numHDUs
-                fldname = strrep(obj.HDU(i).name, " ", "_");
+                fldname = replace(obj.HDU(i).name, " ", "_");
                 if ~isprop(obj, fldname)
                     obj.addprop(fldname);
                     obj.(fldname) = obj.HDU(i);
