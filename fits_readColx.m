@@ -1,4 +1,4 @@
-function [coldata, nullval] = fits_readColx(fptr, colnum, varargin)
+function [coldata, nullval, dtype] = fits_readColx(fptr, colnum, varargin)
 % [coldata, nullval] = fits_readColx(fptr, colnum)
 %   Reads an entire column from an ASCII or binary table column. nullval is a
 %   logical array specifying if a particular element of coldata should be
@@ -31,11 +31,10 @@ function [coldata, nullval] = fits_readColx(fptr, colnum, varargin)
 import matlab.io.*
 [coldata, nullval] = fits.readCol(fptr, colnum, varargin{:});
 
-[dtype,repeat,width] = fits.getColType(fptr,colnum);
+[dtype, repeat, width] = fits.getColType(fptr,colnum);
 
 if dtype == "TSTRING"
     coldata = string(coldata);
 end
-
 
 end

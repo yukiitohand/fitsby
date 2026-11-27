@@ -150,9 +150,8 @@ classdef FitsHDU < handle
             % -------
             % None
             %
-            import matlab.io.*;
-            [obj.hdrcell, obj.hdrcards] = fitsHDUhdrread2cell(fptr);
-            [obj.hdr] = fitsHDUhdrcell2struct(obj.hdrcell);
+            
+            [obj.hdr, obj.hdrcards] = fitsHDUhdrread(fptr);
         end
 
         function [data] = readTbl(obj, fptr)
